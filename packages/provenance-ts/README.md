@@ -1,4 +1,4 @@
-# @moonglade/provenance 2.7.0
+# @moonglade/provenance 2.7.1
 
 Ed25519 signatures, canonical file hashes, RFC 3161 timestamp checks and Merkle inclusion proofs for Node 22 and 24.
 
@@ -66,7 +66,7 @@ Known binary formats keep their exact bytes. For unknown extensions, a NUL in th
 
 ## Verification results
 
-`SEALED` requires a verified Ed25519 signature. With no key supplied (`options.publicKeyPem` omitted in `getArtifactBadge`), a matching recorded hash is shown in amber as `HASH_ONLY` (`⚠️ [HASH-ONLY · UNVERIFIED]`). The sidecar is editable, so `HASH_ONLY` and `formatHtmlBadge` outputs built without a trusted public key provide structural/digest display only — zero cryptographic signature assurance — and MUST NOT be used for access control or authorization decisions. Malformed sidecars cannot produce a seal.
+`SEALED` requires a verified Ed25519 signature. With no key supplied (`options.publicKeyPem` omitted in `getArtifactBadge`), a matching recorded hash is shown in amber as `HASH_ONLY` (`⚠️ [HASH-ONLY · UNVERIFIED]`). The sidecar is editable, so `HASH_ONLY` and `formatHtmlBadge` outputs built without a trusted public key provide structural/digest display only (zero cryptographic signature assurance) and MUST NOT be used for access control or authorization decisions. Malformed sidecars cannot produce a seal.
 
 Timestamp results are separate: `ABSENT`, `INVALID`, `INTEGRITY_ONLY` or `ANCHORED`. Time comes from the verified token, never an unsigned sidecar field. `ANCHORED` requires caller-supplied CA certificates, chain validation at token time, ESSCertIDv2 and a critical timestamp-only EKU. Certificate revocation is not checked. Without anchors, a valid self-signed TSA token can provide integrity-only evidence. Network or host-clock observations without tokens do not become RFC 3161 attestations.
 

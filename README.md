@@ -1,4 +1,4 @@
-# Moonglade Provenance 2.7.0
+# Moonglade Provenance 2.7.1
 
 [![npm version](https://img.shields.io/npm/v/@moonglade/provenance.svg)](https://www.npmjs.com/package/@moonglade/provenance)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -10,7 +10,13 @@ Available on npm as `@moonglade/provenance`:
 npm install @moonglade/provenance
 ```
 
-This repository is the open-source staging distribution of `@moonglade/provenance` v2.7.0.
+This repository is the open-source staging distribution of `@moonglade/provenance` v2.7.1.
+
+### What's New in v2.7.1
+* **Reconciled Regression Test Suite**: Cross-runtime verification across Node.js, WebAssembly, and Python targets.
+* **Delta Lake RBAC Admin Enforcement**: Cryptographic verification of table partition manifests with role-based assertions.
+* **`KeyBrokerClient` Integration**: Local key brokerage and signer resolution without exposing private keys to agent environments.
+* **Version-Bound Assent Signatures**: Semantic version range binding to prevent cross-epoch downgrade attacks.
 
 ## Installation & Quick Start
 
@@ -65,5 +71,5 @@ The dedication, thanks and intellectual influences are in [ACKNOWLEDGMENTS.md](A
 ## Open Source vs. Commercial
 
 - **Open Source Core (`MIT`):** Core libraries (`@moonglade/provenance`, `provnat-core`, `obsidian-provenance-gate`, CLI, and MCP assertion gates) are licensed under [LICENSE](LICENSE).
-- **Commercial & Verified Crypto:** Managed SLA-backed RFC 3161 TSA anchoring, multi-tenant Merkle ledgers, KMS/HSM bindings, and Enterprise Domain Packs require a commercial license—see [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md).
-- **Trademarks:** **Moonglade™**, **Moonglade Provenance™**, and **Moonglade Verified™** are trademarks of Moonglade Inc.—see [TRADEMARKS.md](TRADEMARKS.md).
+- **Commercial & Verified Crypto:** Managed SLA-backed RFC 3161 TSA anchoring, multi-tenant Merkle ledgers, KMS/HSM bindings, and Enterprise Domain Packs require a commercial license. See [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md).
+- **Trademarks:** **Moonglade™**, **Moonglade Provenance™**, and **Moonglade Verified™** are trademarks of Moonglade Inc. See [TRADEMARKS.md](TRADEMARKS.md).
