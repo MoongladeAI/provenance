@@ -58,3 +58,12 @@ The staging repository is [MoongladeAI/provenance](https://github.com/MoongladeA
 > *Dedicated to my Godchildren. The promise of a better future for you begins with Provenance.*
 
 The dedication, thanks and intellectual influences are in [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md).
+
+
+---
+
+## Open Source vs. Commercial
+
+- **Open Source Core (`MIT`):** Core libraries (`@moonglade/provenance`, `provnat-core`, `obsidian-provenance-gate`, CLI, and MCP assertion gates) are licensed under [LICENSE](LICENSE).
+- **Commercial & Verified Crypto:** Managed SLA-backed RFC 3161 TSA anchoring, multi-tenant Merkle ledgers, KMS/HSM bindings, and Enterprise Domain Packs require a commercial license—see [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md).
+- **Trademarks:** **Moonglade™**, **Moonglade Provenance™**, and **Moonglade Verified™** are trademarks of Moonglade Inc.—see [TRADEMARKS.md](TRADEMARKS.md).
