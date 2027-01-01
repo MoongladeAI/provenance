@@ -1,4 +1,4 @@
-# @moonglade/provenance 2.7.1
+# @moonglade/provenance 2.7.2
 
 Ed25519 signatures, canonical file hashes, RFC 3161 timestamp checks and Merkle inclusion proofs for Node 22 and 24.
 
@@ -34,9 +34,13 @@ Run the built-in self-test with `provenance test` (no file argument; add `--json
 
 ## WASM core provenance & boundaries
 
-`wasm/` is generated from the Rust crate `mgc-wasm` (with `mgc-core`) in the private Moonglade monorepo at frozen source commit `1188ed841b5831bc743e4f23ccd505a08b108ee7`, using `rustc 1.98.1`, `wasm-bindgen 0.2.129`, and `wasm-bindgen --target nodejs` (no `wasm-opt` pass). In this staging snapshot, `wasm/` hashes and bindings await local `wasm-bindgen --target nodejs` generation from that frozen source archive prior to final release publishing and TypeScript test execution.
+`wasm/` is generated from the Rust crate `mgc-wasm` (with `mgc-core`) in the private Moonglade monorepo at source commit `c9e9bae98c3b7d2bd4471d988b8a7ff366e7ce6c`, using `rustc 1.98.1`, `wasm-bindgen 0.2.129`, and `wasm-bindgen --target nodejs` (no `wasm-opt` pass).
 
-In addition to canonicalization and claims JSON helpers, the 2.7.0 `mgc-wasm` target exports:
+In 2.7.2:
+- `canonicalize_json(json)` refuses duplicate keys and integers beyond ±(2^53-1). Decimals are still accepted.
+- `verify_merkle_proof(leaf, root, siblings)` hashes nodes as RFC 9162 does (`0x01 || left || right`) and returns `false` for an empty path. Proofs built for the old, unprefixed hashing no longer verify. Use `verify_provenance_merkle_proof` to bind the artifact, index and tree size as well.
+
+In addition to canonicalization and claims JSON helpers, the `mgc-wasm` target exports:
 - `parse_openpgp_armored_signature_hex(armored_asc)`: structural extraction only for RFC 4880 ASCII-armored V4 public-key algorithm `22` (`EdDSALegacy`, RFC 9580) detached signature packets (`<= 1024` decoded bytes); does NOT verify Ed25519 signatures or construct OpenPGP V4 hash trailers.
 - `verify_rfc3161_timestamp(tsr_bytes, expected_digest)`: structural DER `TimeStampResp` and `messageImprint` comparator (`{28, 32, 48, 64}`-byte digests); does NOT verify CMS signatures, X.509 certificates, EKU, `ESSCertID`/`ESSCertIDv2`, or trust anchors, does NOT bind `MessageImprint.hashAlgorithm` OID to digest length, ignores non-`TSTInfo` trailing inner DER bytes, and in frozen `1188ed8` rejects tokens containing an optional `TSTInfo.accuracy` sequence with `ERR_TSR_DER_UNEXPECTED_TAG`. Always use top-level `verifyTimeStampToken` with `trustAnchors` (or `ProvenanceEngine.verifyDocument` with `timestampTrustAnchors`) for cryptographic TSA trust.
 

@@ -2,8 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the project and exact version or candidate hash used."
 title: "@moonglade/provenance"
 type: software
-version: 2.7.0
-date-released: "2026-11-14"
+version: 2.7.2
 license: MIT
 authors:
   - name: "Moonglade AI"

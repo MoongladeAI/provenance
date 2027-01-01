@@ -29,6 +29,9 @@ exports.canonicalize_claims_json = canonicalize_claims_json;
 
 /**
  * Canonicalize a JSON string according to RFC-8785 (JCS).
+ *
+ * Refuses duplicate keys and integers beyond +-(2^53-1), so two different inputs can never
+ * share one canonical form (RT-04).
  * @param {string} json_str
  * @returns {string}
  */
@@ -256,10 +259,12 @@ function verify_ed25519_hex(message, signature_hex, public_key_hex) {
 exports.verify_ed25519_hex = verify_ed25519_hex;
 
 /**
- * Verify a Merkle inclusion proof for a leaf against a root digest.
+ * Verify an RFC 9162 Merkle path (`0x01 || left || right`) from a leaf hash to a root.
  *
- * Siblings must be passed as an ordered array of 32-byte hex hashes with a direction flag
- * (e.g. `[{"hash": "...", "is_left": true}]`).
+ * `proof_siblings_json` is an ordered array such as `[{"hash": "...", "is_left": true}]`.
+ * An empty path returns `false`, because `leaf == root` proves nothing without a tree size
+ * (RT-05). This checks a path only. To bind the artifact, index and tree size as well, use
+ * `verify_provenance_merkle_proof`.
  * @param {string} leaf_hash_hex
  * @param {string} root_hash_hex
  * @param {string} proof_siblings_json
