@@ -1,6 +1,6 @@
 # Security policy
 
-Historical 2.6.0/2.6.1 audits are recorded in `CHANGELOG.md` and `docs/ubuntu/2026-10-24-provenance-2-6-1/QA.md`; the 2.7.0 staging candidate audit and verification requirements are recorded in `docs/ubuntu/2026-11-14-provenance-2-7-0/QA.md`. No version is declared supported beyond what its audit covers. The latest 2.7 release (`2.7.0`) is intended to receive security fixes. Older major and minor versions have no support commitment here.
+Historical 2.6.0/2.6.1 audits are recorded in `CHANGELOG.md` and `docs/ubuntu/2026-10-24-provenance-2-6-1/QA.md`; the 2.7.0 staging candidate audit and verification requirements are recorded in `docs/ubuntu/2026-11-14-provenance-2-7-0/QA.md`. Changes in 2.7.1 and 2.7.2 are described in `CHANGELOG.md`. No version is declared supported beyond what its audit covers. The latest 2.7 release (`2.7.2`) is intended to receive security fixes. Older major and minor versions have no support commitment here.
 
 ## Reporting a vulnerability
 

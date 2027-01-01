@@ -42,7 +42,7 @@ In 2.7.2:
 
 In addition to canonicalization and claims JSON helpers, the `mgc-wasm` target exports:
 - `parse_openpgp_armored_signature_hex(armored_asc)`: structural extraction only for RFC 4880 ASCII-armored V4 public-key algorithm `22` (`EdDSALegacy`, RFC 9580) detached signature packets (`<= 1024` decoded bytes); does NOT verify Ed25519 signatures or construct OpenPGP V4 hash trailers.
-- `verify_rfc3161_timestamp(tsr_bytes, expected_digest)`: structural DER `TimeStampResp` and `messageImprint` comparator (`{28, 32, 48, 64}`-byte digests); does NOT verify CMS signatures, X.509 certificates, EKU, `ESSCertID`/`ESSCertIDv2`, or trust anchors, does NOT bind `MessageImprint.hashAlgorithm` OID to digest length, ignores non-`TSTInfo` trailing inner DER bytes, and in frozen `1188ed8` rejects tokens containing an optional `TSTInfo.accuracy` sequence with `ERR_TSR_DER_UNEXPECTED_TAG`. Always use top-level `verifyTimeStampToken` with `trustAnchors` (or `ProvenanceEngine.verifyDocument` with `timestampTrustAnchors`) for cryptographic TSA trust.
+- `verify_rfc3161_timestamp(tsr_bytes, expected_digest)`: structural DER `TimeStampResp` and `messageImprint` comparator (`{28, 32, 48, 64}`-byte digests); does NOT verify CMS signatures, X.509 certificates, EKU, `ESSCertID`/`ESSCertIDv2`, or trust anchors, does NOT bind `MessageImprint.hashAlgorithm` OID to digest length, ignores non-`TSTInfo` trailing inner DER bytes, and in 2.7.2 rejects tokens containing an optional `TSTInfo.accuracy` sequence with `ERR_TSR_DER_UNEXPECTED_TAG`. Always use top-level `verifyTimeStampToken` with `trustAnchors` (or `ProvenanceEngine.verifyDocument` with `timestampTrustAnchors`) for cryptographic TSA trust.
 
 ## Sign and verify
 
