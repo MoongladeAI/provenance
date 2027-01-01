@@ -1,4 +1,4 @@
-# Moonglade Provenance 2.7.1
+# Moonglade Provenance 2.7.2
 
 [![npm version](https://img.shields.io/npm/v/@moonglade/provenance.svg)](https://www.npmjs.com/package/@moonglade/provenance)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -10,13 +10,12 @@ Available on npm as `@moonglade/provenance`:
 npm install @moonglade/provenance
 ```
 
-This repository is the open-source staging distribution of `@moonglade/provenance` v2.7.1.
+This repository is the open-source staging distribution of `@moonglade/provenance` v2.7.2.
 
-### What's New in v2.7.1
-* **Reconciled Regression Test Suite**: Cross-runtime verification across Node.js, WebAssembly, and Python targets.
-* **Delta Lake RBAC Admin Enforcement**: Cryptographic verification of table partition manifests with role-based assertions.
-* **`KeyBrokerClient` Integration**: Local key brokerage and signer resolution without exposing private keys to agent environments.
-* **Version-Bound Assent Signatures**: Semantic version range binding to prevent cross-epoch downgrade attacks.
+### What's New in v2.7.2
+* **Published from this repository**: The npm package and this source now match. It restores the `@moonglade/provenance/wasm` export and `provenance install-hooks`, which the npm 2.7.1 package left out.
+* **WASM fixes**: `canonicalize_json` refuses duplicate keys and integers it cannot hold exactly. `verify_merkle_proof` uses RFC 9162 node hashing and rejects empty paths.
+* **Correction to the 2.7.1 notes**: Delta Lake RBAC enforcement and version-bound assent signatures were listed for 2.7.1 but are not in this package. The key broker client shipped as an internal file that could not be imported, and has been removed.
 
 ## Installation & Quick Start
 

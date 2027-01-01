@@ -1,6 +1,6 @@
 {
   "name": "@moonglade/provenance",
-  "version": "2.7.1",
+  "version": "2.7.2",
   "description": "Local-first cryptographic proof for markdown files and agentic AI memory substrates.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -13,7 +13,7 @@
     "build": "node clean-build.cjs && tsc",
     "test": "npm run build && node -r ./test-harness.cjs --test src/*.test.js",
     "self-test": "node dist/artifact-cli.js test",
-    "prepublishOnly": "npm run build",
+    "prepublishOnly": "npm test",
     "test:only": "node -r ./test-harness.cjs --test src/*.test.js"
   },
   "repository": {

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.7.2, 2027-01-01
+
+- **npm parity**: Published from this repository. Restores the `./wasm` export and `install-hooks`, which were in 2.7.0 and missing from the npm 2.7.1 package. Verification, canonicalization, signing and timestamp code in the TypeScript package is unchanged.
+- **Removed**: the internal `dist/keybroker.js` that npm 2.7.1 carried. It was not exported and could not be imported.
+- **WASM `canonicalize_json` (RT-04)**: refuses duplicate keys and integers beyond ±(2^53-1). Before, the last duplicate won and large integers were silently rounded.
+- **WASM `verify_merkle_proof` (RT-05)**: uses RFC 9162 domain-separated node hashing, checks every hash length, and returns `false` for an empty path. Before, it accepted `leaf == root` with no proof. **Proofs built for the old hashing no longer verify.**
+- **Known limit**: `canonicalize_claims_json` still keeps the last of two duplicate keys, matching `JSON.parse` in the TypeScript engine.
+- **Release guard**: `npm publish` now runs the full test suite first.
+
+## 2.7.1, 2026-11-29
+
+- Published to npm from the private development repository. The package differed from this repository: it had no `wasm/` directory or `install-hooks` command. Use 2.7.2 instead.
+
 ## 2.7.0, 2026-11-14
 
 - **Package namespace retention (`@moonglade/provenance`)**: Retained canonical company-level `@moonglade/provenance` naming across package manifests, lockfile metadata, `CITATION.cff`, CI workflows, test headers, and documentation.
