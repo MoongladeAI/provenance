@@ -10,7 +10,7 @@ Available on npm as `@moonglade/provenance`:
 npm install @moonglade/provenance
 ```
 
-This repository is the open-source staging distribution of `@moonglade/provenance` v2.7.2.
+This repository is the open-source distribution of `@moonglade/provenance` v2.7.2.
 
 ### What's New in v2.7.2
 * **Published from this repository**: The npm package and this source now match. It restores the `@moonglade/provenance/wasm` export and `provenance install-hooks`, which the npm 2.7.1 package left out.

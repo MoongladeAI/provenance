@@ -1,7 +1,7 @@
 # Why Not ________? The Architectural Distinction of Moonglade Provenance 2.7.0
 
 **Status:** Authoritative Comparative Reference Document  
-**Version:** 2.7.0 Baseline  
+**Version:** 2.7.0 Baseline (not re-reviewed for later releases)  
 **Scope:** Architecture, Security Boundaries, Runtime Economics, AI Memory Substrates, and CARICOM Digital Public Infrastructure (DPI) Integration  
 
 ---
