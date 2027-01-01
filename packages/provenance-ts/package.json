@@ -55,7 +55,7 @@
   },
   "dependencies": {
     "asn1js": "3.0.10",
-    "pkijs": "3.4.1"
+    "pkijs": "4.0.1"
   },
   "license": "MIT",
   "engines": {
